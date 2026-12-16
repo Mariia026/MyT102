@@ -34,6 +34,36 @@ jobs:
         run: |
           unzip -o MyT102_V0_1.zip -d proyecto
 
+
+      - name: Corregir compatibilidad Java y Kotlin
+        run: |
+          APP_GRADLE=$(find proyecto -path '*/app/build.gradle.kts' -print -quit)
+          python3 - "$APP_GRADLE" <<'PY'
+          import pathlib, re, sys
+
+          p = pathlib.Path(sys.argv[1])
+          s = p.read_text()
+
+          if "sourceCompatibility" not in s:
+              s = re.sub(
+                  r'(?m)^android\s*\{',
+                  '''android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }''',
+                  s,
+                  count=1
+              )
+
+          p.write_text(s)
+          print("Compatibilidad Java/Kotlin configurada en 17")
+          PY
+
+
       - name: Compilar APK
         run: |
           PROJECT_DIR=$(find proyecto -name settings.gradle.kts -print -quit | xargs dirname)
