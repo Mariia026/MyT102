@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MyT102_V0_4.zip'
+      - 'MyT102_V0_5.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Extraer proyecto
         run: |
-          unzip -o MyT102_V0_4.zip -d proyecto
+          unzip -o MyT102_V0_5.zip -d proyecto
 
 
       - name: Corregir compatibilidad Java y Kotlin
